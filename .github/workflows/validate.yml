@@ -1,0 +1,23 @@
+name: Validate foundation
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r requirements.txt -r requirements-review.txt
+      - run: python -m compileall -q tools editor
+      - run: python -m tools.catalog
+      - run: python -m unittest discover -s tests -v
+      - run: node --check assets/app.js
+      - run: node --check editor/review_assets/app.js
+      - run: python -m tools.build --output dist

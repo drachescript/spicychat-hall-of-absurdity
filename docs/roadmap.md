@@ -23,3 +23,7 @@ Preserve the original Hall name and domain. Potential distinct editorial section
 Add a separate subject axis (AI response / creator decision / archive finding / platform behavior / mixed) in a future versioned schema, keeping entry type and category independent. Require evidence appropriate to each subject. Distinguish creator-authored text, AI-generated text, platform-generated metadata and editorial interpretation; avoid attributing model output or undocumented changes to a creator. Treat public Archive metadata as reference-only until visibility, provenance and permission are reviewed; do not expose nonpublic fields, reconstruct private prompts or automatically ingest the Archive. Link back to relevant public records when available and appropriate. No creator leaderboards, shaming, coordinated harassment or auto-publication. Critique decisions and artifacts rather than people.
 
 These sections are planned, not currently populated or implemented. Keep existing archive hosting separate unless an explicit migration is later approved.
+
+## v0.0.5 progress
+
+Personal review now has a separate local lead browser and decision database; manual artifact-only Pages publication and validation CI are configured in source. Live deployment requires Pages source selection and a confirmed workflow dispatch. A unified review interface, scalable approved-content delivery, public contributor registry and actual community backend remain separate milestones.

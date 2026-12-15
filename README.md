@@ -3,7 +3,7 @@
 Artificial intelligence. Questionable intelligence.
 
 **Website:** https://spicychat-funny.dragongraf.uk/  
-**Version:** v0.0.2 — visual refresh  
+**Version:** v0.0.5 — review and publication preparation  
 **Maintainer:** DragonGraf. Independent, unofficial community project.
 
 A searchable, curated collection of funny, dumb, contradictory and surprisingly brilliant AI roleplay moments. The initial catalog is intentionally empty. Future expansion will distinguish creator decisions, Archive findings and platform behavior from model-generated responses; see the roadmap.
@@ -38,3 +38,9 @@ The checked-in catalog is empty and is not a publishing destination for real ent
 See [architecture](docs/architecture.md), [roadmap](docs/roadmap.md), [source import contract](docs/imports.md), [editorial workflow](docs/editorial.md) and [changelog](CHANGELOG.md).
 
 Nothing is imported or published automatically. AI summaries cannot substitute for source verification. Real exports, tokens, private conversations and Discord attachments must never be committed to this repository.
+
+## Personal conversation review
+
+    python -m editor.personal_review D:/HallPrivate/personal.sqlite3 D:/HallPrivate/personal-decisions.sqlite3
+
+Open the private loopback URL printed by the server. Review leads with surrounding context, alternative flags and native-count diagnostics. Decisions stay in a separate private database. No content is published by this tool. See the deployment guide for the manual approved-catalog Pages workflow.

@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.0.5 — Review and publication preparation
+
+- Add private personal conversation lead browser, context windows and saved decisions.
+- Add manual artifact-only publication workflow and independent validation CI.
+- Preserve privacy boundary: no real entries, private identifiers or exports committed.
+- Public profile rendering, full AI-assisted analysis, cross-source matching and community submission backend remain pending.
+
 ## v0.0.4 — Personal conversation index
 
 - Add private Research v2 messages-only Speed ZIP adapter and source validation.

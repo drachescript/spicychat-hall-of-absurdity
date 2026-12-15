@@ -1,0 +1,52 @@
+name: Publish reviewed catalog
+on:
+  workflow_dispatch:
+    inputs:
+      catalog:
+        description: 'Paste the complete reviewed PUBLIC catalog JSON. Never include raw exports or private evidence.'
+        required: true
+        type: string
+      confirm:
+        description: 'I approve this public projection and understand it replaces the current collection.'
+        required: true
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    if: inputs.confirm == true && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r requirements.txt
+      - name: Validate and build approved projection
+        env:
+          PUBLIC_CATALOG: ${{ inputs.catalog }}
+        run: |
+          python -c 'import json, os, pathlib; pathlib.Path("/tmp/approved.json").write_text(json.dumps(json.loads(os.environ["PUBLIC_CATALOG"])), encoding="utf-8")'
+          python -m tools.build --catalog /tmp/approved.json --output dist
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+          retention-days: 1
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
