@@ -1,0 +1,290 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Hall public catalog v1",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^hoa-[0-9]{6,}$"
+          },
+          "slug": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+            "maxLength": 100
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "type": {
+            "enum": [
+              "response",
+              "contradiction",
+              "moment",
+              "story",
+              "pattern",
+              "masterpiece"
+            ]
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "story": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 30000
+          },
+          "category": {
+            "enum": [
+              "AI Logic",
+              "Contradictions",
+              "Memory Failures",
+              "Character Development",
+              "Character Regression",
+              "Unwanted Obsession",
+              "Everything Is Apparently a Game",
+              "Forced Drama",
+              "Continuity Errors",
+              "User Autonomy Violations",
+              "Consequences Not Found",
+              "Accidental Comedy",
+              "NPC Intelligence",
+              "Surprisingly Good Responses",
+              "Out of Context",
+              "Repetition & Loops",
+              "Physical Impossibilities",
+              "Relationship Logic",
+              "Narrative Derailment",
+              "Model & Formatting Oddities"
+            ]
+          },
+          "secondary_categories": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "AI Logic",
+                "Contradictions",
+                "Memory Failures",
+                "Character Development",
+                "Character Regression",
+                "Unwanted Obsession",
+                "Everything Is Apparently a Game",
+                "Forced Drama",
+                "Continuity Errors",
+                "User Autonomy Violations",
+                "Consequences Not Found",
+                "Accidental Comedy",
+                "NPC Intelligence",
+                "Surprisingly Good Responses",
+                "Out of Context",
+                "Repetition & Loops",
+                "Physical Impossibilities",
+                "Relationship Logic",
+                "Narrative Derailment",
+                "Model & Formatting Oddities"
+              ]
+            },
+            "maxItems": 10,
+            "uniqueItems": true
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 60
+            },
+            "maxItems": 30,
+            "uniqueItems": true
+          },
+          "patterns": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "maxItems": 30,
+            "uniqueItems": true
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "maxItems": 30,
+            "uniqueItems": true
+          },
+          "timeline": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1000
+            },
+            "maxItems": 100,
+            "uniqueItems": true
+          },
+          "absurdities": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1000
+            },
+            "maxItems": 100,
+            "uniqueItems": true
+          },
+          "outcome": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 5000
+          },
+          "excerpts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "speaker": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 12000
+                }
+              },
+              "required": [
+                "speaker",
+                "text"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 50,
+            "uniqueItems": true
+          },
+          "source": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "enum": [
+                  "personal",
+                  "discord",
+                  "community",
+                  "manual"
+                ]
+              },
+              "verification": {
+                "enum": [
+                  "summary-only",
+                  "source-verified"
+                ]
+              },
+              "attribution": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              }
+            },
+            "required": [
+              "kind",
+              "verification",
+              "attribution"
+            ],
+            "additionalProperties": false
+          },
+          "bot": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 200
+          },
+          "model": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 200
+          },
+          "related": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^hoa-[0-9]{6,}$"
+            },
+            "maxItems": 30,
+            "uniqueItems": true
+          },
+          "collections": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "maxItems": 30,
+            "uniqueItems": true
+          },
+          "published": {
+            "type": "string",
+            "format": "date"
+          },
+          "updated": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        "required": [
+          "id",
+          "slug",
+          "title",
+          "type",
+          "summary",
+          "story",
+          "category",
+          "secondary_categories",
+          "tags",
+          "patterns",
+          "warnings",
+          "timeline",
+          "absurdities",
+          "outcome",
+          "excerpts",
+          "source",
+          "bot",
+          "model",
+          "related",
+          "collections",
+          "published",
+          "updated"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 100000,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "schema_version",
+    "entries"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,19 @@
+# Never store real evidence, exports or editorial data in this repository.
+private/
+workspace/
+exports/
+evidence/
+drafts/
+dist/
+build/
+*.sqlite
+*.sqlite3
+*.db
+*.zip
+*.gz
+*.jsonl
+.env
+.env.*
+__pycache__/
+.pytest_cache/
+.venv/

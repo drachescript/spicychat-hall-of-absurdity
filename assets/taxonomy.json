@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "types": [
+    "response",
+    "contradiction",
+    "moment",
+    "story",
+    "pattern",
+    "masterpiece"
+  ],
+  "categories": [
+    "AI Logic",
+    "Contradictions",
+    "Memory Failures",
+    "Character Development",
+    "Character Regression",
+    "Unwanted Obsession",
+    "Everything Is Apparently a Game",
+    "Forced Drama",
+    "Continuity Errors",
+    "User Autonomy Violations",
+    "Consequences Not Found",
+    "Accidental Comedy",
+    "NPC Intelligence",
+    "Surprisingly Good Responses",
+    "Out of Context",
+    "Repetition & Loops",
+    "Physical Impossibilities",
+    "Relationship Logic",
+    "Narrative Derailment",
+    "Model & Formatting Oddities"
+  ],
+  "patterns": [
+    "Imaginary Chessboard",
+    "No Means Try Harder",
+    "Consequence Reset Button",
+    "Quantum NPC",
+    "Selective Amnesia",
+    "Infinite Apology Loop",
+    "Mind-Reading Narrator",
+    "Basic Decency: A Revelation",
+    "Undocumented Conversation",
+    "Immortal Argument",
+    "Main Character Magnet",
+    "Schrödinger's Personality",
+    "Goldfish Redemption Arc",
+    "Invisible Wall of Denial",
+    "Strategy Recycling Program"
+  ]
+}
