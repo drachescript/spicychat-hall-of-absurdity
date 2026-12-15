@@ -48,6 +48,7 @@ class Workspace:
         self.root=outside(settings["workspace"], ROOT)
         self.root.mkdir(parents=True,exist_ok=True)
         self.media=self.root/"reviewed-media"; self.media.mkdir(exist_ok=True)
+        self.avatars=self.root/"contributor-avatars"; self.avatars.mkdir(exist_ok=True)
         self.db=sqlite3.connect(self.root/"review.sqlite3")
         self.db.row_factory=sqlite3.Row
         self.db.executescript("""
@@ -70,7 +71,7 @@ CREATE TABLE IF NOT EXISTS media_hashes (source TEXT, message_id TEXT, ordinal I
             self.sources[key]={"index":idx,"archive":archive,"label":s["label"],"subject":s["subject"]}
         self.owner=settings.get("owner")
         self.categories=json.loads((ROOT/"assets/taxonomy.json").read_text(encoding="utf-8"))["categories"]+["Questionable Bot Premises","Contradictory Personalities","Greeting Disasters","Tagging Logic","Questionable Creator Statements","Forced User Decisions","Impossible Scenarios","Lorebook & Rulebook Oddities","Misleading Descriptions","Copy-Paste Disasters","Unexpectedly Brilliant Bot Design","Interesting Historical Changes"]
-        if self.owner:
+        if self.owner and not self.db.execute("SELECT 1 FROM contributors WHERE account_id=?", (self.owner["account_id"],)).fetchone():
             self.register(self.owner["account_id"],self.owner["display_name"],"Owner explicitly authorized attribution",True)
         self.db.commit()
 
@@ -87,6 +88,22 @@ ON CONFLICT(account_id) DO UPDATE SET display_name=excluded.display_name,consent
     def revoke(self, public_id):
         with self.db:
             self.db.execute("UPDATE contributors SET approved=0,avatar_reviewed=0 WHERE public_id=?",(public_id,))
+
+    def stage_avatar(self,public_id,data,consent,reviewed):
+        row=self.db.execute("SELECT approved FROM contributors WHERE public_id=?",(public_id,)).fetchone()
+        if not row or not row["approved"] or not consent or not reviewed:
+            raise ValueError("Approved name and separate avatar consent/review required")
+        raw=base64.b64decode(data,validate=True)
+        if len(raw)>MAX_MEDIA: raise ValueError("Image too large")
+        with Image.open(io.BytesIO(raw)) as im:
+            if im.width*im.height>24_000_000: raise ValueError("Image too large")
+            im.thumbnail((512,512))
+            out=io.BytesIO();im.convert("RGB").save(out,"PNG")
+        path=self.avatars/(public_id+".png")
+        tmp=path.with_suffix(".tmp")
+        tmp.write_bytes(out.getvalue());tmp.replace(path)
+        with self.db:
+            self.db.execute("UPDATE contributors SET avatar_reviewed=1 WHERE public_id=?",(public_id,))
 
     def link_authors(self):
         """Match explicit author attributes only; never inherit a grouped author by guess."""
@@ -226,7 +243,7 @@ def serve(w,port):
             if self.headers.get("Host")!=f"127.0.0.1:{self.server.server_port}": return self.send({"error":"Invalid host"},status=403)
             u=urlsplit(self.path); q=parse_qs(u.query); arg=lambda k,d="":q.get(k,[d])[0]
             if not post and u.path in ("/","/app.js","/style.css"):
-                path={" /":"index.html","/":"index.html","/app.js":"app.js","/style.css":"style.css"}[u.path]
+                path={"/":"index.html","/app.js":"app.js","/style.css":"style.css"}[u.path]
                 return self.send((ASSETS/path).read_bytes(),{"index.html":"text/html; charset=utf-8","app.js":"application/javascript","style.css":"text/css"}[path])
             if not secrets.compare_digest(self.headers.get("X-Review-Token",""),token): return self.send({"error":"Unauthorized"},status=403)
             if post:
@@ -235,6 +252,9 @@ def serve(w,port):
                 p=json.loads(self.rfile.read(n))
                 if u.path=="/api/candidate": return self.send({"id":w.save_candidate(p)})
                 if u.path=="/api/redaction": return self.send({"id":w.save_media(p["source"],p["message_id"],int(p["ordinal"]),p["png"])})
+                if u.path=="/api/avatar":
+                    w.stage_avatar(p["public_id"],p["image"],p.get("consent_confirmed"),p.get("reviewed"))
+                    return self.send({"ok":True})
                 if u.path=="/api/contributor":
                     if p.get("revoke"): w.revoke(p["revoke"]);return self.send({"ok":True})
                     if not p.get("consent_confirmed"): raise ValueError("Explicit opt-in confirmation required")
