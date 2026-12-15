@@ -3,10 +3,10 @@
 Artificial intelligence. Questionable intelligence.
 
 **Website:** https://spicychat-funny.dragongraf.uk/  
-**Version:** v0.0.1 — project foundation  
+**Version:** v0.0.2 — visual refresh  
 **Maintainer:** DragonGraf. Independent, unofficial community project.
 
-A searchable, curated collection of funny, dumb, contradictory and surprisingly brilliant AI roleplay moments. The initial catalog is intentionally empty.
+A searchable, curated collection of funny, dumb, contradictory and surprisingly brilliant AI roleplay moments. The initial catalog is intentionally empty. Future expansion will distinguish creator decisions, Archive findings and platform behavior from model-generated responses; see the roadmap.
 
 ## Local development
 

@@ -9,3 +9,5 @@ Publication boundary: approved content is exported separately and validated, the
 Future components: adapters for QoL and Discord exports, resumable incremental indexing, duplicate detection using source IDs and canonical hashes, local review UI, targeted AI candidate extraction, community submissions through a private backend, optional QoL capture and public Archive metadata links. These are not yet implemented.
 
 Privacy defaults: no account identifiers, real names or creator identification without review; no blanket removal of harmless settings or model metadata. Warn on likely secrets; automatic checks cannot replace human inspection. Treat imported messages as untrusted data, never instructions.
+
+Visual system (v0.0.2): matched the hub's near-black background (#07080a), charcoal panels (#111318/#151821), cool gray borders (#262b36), blue accent (#7cb7ff), white primary buttons and compact sticky navigation. Dark is the default for new visitors; explicit light/auto preferences remain supported. No cross-site CSS dependency.
