@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.0.3 — Private Discord review workspace
+
+- Add a loopback-only private message browser, candidate grouping, source/reply navigation and exact-byte duplicate scan.
+- Add local image previews, crop and opaque redaction, and saved private media copies.
+- Add opt-in contributor identity records with random public-facing IDs, approval and revocation; raw account IDs stay private.
+- Explicit owner attribution configuration and author matching, no guessed grouped authors.
+- Public content unchanged. Avatar publication, AI assistance and JSON import remain pending.
+
 ## v0.0.2 — Hub theme and expanded roadmap
 
 - Replace purple/gold palette with the main hub’s near-black, charcoal, blue and white visual language.
