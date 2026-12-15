@@ -2,7 +2,7 @@
 import json
 import re
 from pathlib import Path
-from jsonschema import Draft202012Validator, FormatChecker
+from jsonschema import Draft202012Validator, FormatChecker, ValidationError
 
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = json.loads((ROOT / "schemas/public-catalog-v1.json").read_text(encoding="utf-8"))
@@ -13,7 +13,11 @@ def read_json(path):
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 def validate(catalog):
-    VALIDATOR.validate(catalog)
+    try:
+        VALIDATOR.validate(catalog)
+    except ValidationError as exc:
+        # Do not include the submitted instance or its private contents in CI logs.
+        raise ValueError("Public catalog failed schema validation: " + str(exc.validator)) from None
     entries = catalog["entries"]
     ids = {e["id"] for e in entries}
     slugs = {e["slug"] for e in entries}
