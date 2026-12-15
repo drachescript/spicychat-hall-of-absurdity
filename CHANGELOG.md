@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.0.4 — Personal conversation index
+
+- Add private Research v2 messages-only Speed ZIP adapter and source validation.
+- Preserve chronological messages, predecessor links, alternative status and count diagnostics.
+- Add conservative correction-signal candidate scan; no automatic approvals or publication.
+- Personal graphical review integration and full contextual analysis remain pending.
+
 ## v0.0.3 — Private Discord review workspace
 
 - Add a loopback-only private message browser, candidate grouping, source/reply navigation and exact-byte duplicate scan.
