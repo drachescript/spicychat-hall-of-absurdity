@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.0.6 — Adult entrance and discovery
+
+- Add an 18+ age declaration before catalog loading, including direct entry links; remember for 30 days with reset control.
+- List all approved entries by default across browse, home, category counts, related entries and random selection. Keep warned summaries, stories and excerpts behind per-entry reveal controls.
+- Add guarded site-only deployment using the current published catalog; fail rather than replace the collection with an empty file.
+- The gate is client-side, not verified age or secure access control.
+
 ## v0.0.5 — Review and publication preparation
 
 - Add private personal conversation lead browser, context windows and saved decisions.

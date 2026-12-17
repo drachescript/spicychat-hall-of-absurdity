@@ -27,7 +27,7 @@ def build(catalog_path, output):
     (output / "assets/catalog.json").write_text(json.dumps(catalog, ensure_ascii=False, indent=2), encoding="utf-8")
     template = (ROOT / "browse/index.html").read_text(encoding="utf-8")
     for e in catalog["entries"]:
-        title = html.escape(e["title"], quote=True) if not e["warnings"] else "Content warning"
+        title = "Entry — 18+"
         body = template.replace('data-page="browse"', 'data-page="entry" data-slug="' + e["slug"] + '"')
         body = body.replace('data-root="../"', 'data-root="../../"').replace('href="../', 'href="../../').replace('src="../', 'src="../../')
         body = body.replace("<title>Browse ·", "<title>" + title + " ·").replace("<h1>Browse</h1>", "<h1>" + title + "</h1>")

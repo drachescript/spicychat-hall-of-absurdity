@@ -33,3 +33,12 @@ h3{letter-spacing:-.025em}
 @media(max-width:820px){.wrap{width:calc(100% - 28px)}}
 @media(max-width:650px){.nav nav{order:3;width:100%;gap:2px}.nav nav a{padding:7px 8px;font-size:12px}.hero{padding-top:1.5rem}.wrap{width:calc(100% - 24px)}main{padding-top:1.5rem}.card{padding:18px}.header{position:static}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+
+/* Default-hide the site before JavaScript checks the age declaration. */
+[hidden]{display:none!important}
+body:not(.age-entered)>.header,body:not(.age-entered)>main:not(.age-gate),body:not(.age-entered)>.footer,body:not(.age-entered)>.skip{display:none}
+.age-gate{min-height:100svh;display:grid;place-items:center;width:min(100% - 32px,620px);margin:auto;padding:24px 0}
+.age-panel{width:100%;padding:clamp(22px,5vw,42px);background:var(--panel);border:1px solid var(--line);border-radius:18px}
+.age-panel h1{font-size:clamp(32px,6vw,48px);letter-spacing:-.04em}
+.age-panel .button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.age-reset{font-size:12px;margin-top:10px}
